@@ -2,6 +2,7 @@
 /* ==========================================
    JEHOVÁ JIREH - BOUTIQUE & ACCESSORIES
    DISEÑO ELEGANTE BEIGE, ROSA Y DORADO
+   ACABADO BOUTIQUE PREMIUM
    ========================================== */
 
 :root {
@@ -58,7 +59,9 @@ button {
   opacity: 1;
 }
 
-/* ENCABEZADO */
+/* ==========================================
+   ENCABEZADO
+   ========================================== */
 
 .site-header {
   width: 100%;
@@ -113,7 +116,9 @@ button {
   font-weight: 600;
 }
 
-/* PORTADA */
+/* ==========================================
+   PORTADA
+   ========================================== */
 
 .hero {
   min-height: 510px;
@@ -165,23 +170,26 @@ button {
   padding: 14px 32px;
   background: var(--gold);
   border: 1px solid var(--gold);
-  border-radius: 2px;
+  border-radius: 4px;
   color: var(--white) !important;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.5px;
   text-decoration: none;
   opacity: 1;
-  transition: background 0.2s ease;
+  transition: all 0.25s ease;
 }
 
 .gold-button:hover {
   background: var(--brown);
   border-color: var(--brown);
   color: var(--white) !important;
+  transform: translateY(-2px);
 }
 
-/* CATÁLOGO */
+/* ==========================================
+   CATÁLOGO
+   ========================================== */
 
 .catalog-section {
   max-width: 1200px;
@@ -191,7 +199,7 @@ button {
 }
 
 .section-heading {
-  margin-bottom: 30px;
+  margin-bottom: 35px;
   display: flex;
   align-items: end;
   justify-content: space-between;
@@ -204,6 +212,7 @@ button {
   font-family: 'Playfair Display', serif;
   font-size: 36px;
   font-weight: 500;
+  letter-spacing: -0.5px;
 }
 
 .muted {
@@ -217,7 +226,9 @@ button {
   font-size: 13px;
 }
 
-/* FILTROS Y CARRITO */
+/* ==========================================
+   FILTROS Y CARRITO
+   ========================================== */
 
 #category-filters,
 #shopping-cart {
@@ -225,7 +236,8 @@ button {
   padding: 20px;
   background: var(--cream);
   border: 1px solid #eadfd5;
-  border-radius: 5px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(75, 48, 38, 0.035);
 }
 
 #category-filters button,
@@ -234,12 +246,13 @@ button {
   padding: 10px 16px;
   background: var(--brown);
   border: 1px solid var(--brown);
-  border-radius: 3px;
+  border-radius: 5px;
   color: var(--white);
   font-weight: 600;
   font-size: 12px;
   text-decoration: none;
   opacity: 1;
+  transition: all 0.25s ease;
 }
 
 #category-filters button {
@@ -247,12 +260,14 @@ button {
   background: var(--cream);
   color: var(--brown);
   border-color: #d9c5b7;
+  border-radius: 30px;
 }
 
 #category-filters button.active,
 #category-filters button:hover {
   background: var(--brown);
   color: var(--white);
+  border-color: var(--brown);
 }
 
 #shopping-cart button:hover,
@@ -270,55 +285,113 @@ button {
   opacity: 1;
 }
 
-/* PRODUCTOS */
+/* ==========================================
+   CUADRÍCULA DE PRODUCTOS
+   ========================================== */
 
 .product-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 25px;
+  align-items: stretch;
 }
 
+/* ==========================================
+   TARJETAS PREMIUM
+   ========================================== */
+
 .product-card {
+  position: relative;
   overflow: hidden;
-  background: var(--cream);
-  border: 1px solid #eadfd5;
-  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  background: #fffdfb;
+  border: 1px solid rgba(182, 154, 117, 0.25);
+  border-radius: 12px;
   color: var(--brown);
+  box-shadow: 0 5px 18px rgba(75, 48, 38, 0.045);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
 }
+
+.product-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(196, 154, 69, 0.55);
+  box-shadow: 0 14px 30px rgba(75, 48, 38, 0.12);
+}
+
+/* Fotografías de productos */
 
 .product-card img {
   display: block;
   width: 100%;
-  height: 260px;
+  height: 290px;
   object-fit: cover;
-  background: #f5e9df;
+  background: #f7eee7;
+  transition: transform 0.5s ease;
 }
+
+.product-card:hover img {
+  transform: scale(1.035);
+}
+
+/* Nombre del producto */
 
 .product-card h3 {
-  margin: 15px 15px 5px;
+  margin: 18px 17px 6px;
   color: var(--brown);
   font-family: 'Playfair Display', serif;
-  font-size: 19px;
+  font-size: 20px;
   font-weight: 500;
+  line-height: 1.35;
 }
+
+/* Descripción y categoría */
 
 .product-card p {
-  margin: 8px 15px;
+  margin: 7px 17px;
   color: var(--brown-light);
   font-size: 13px;
+  line-height: 1.6;
 }
 
-.product-card button {
-  margin: 12px 15px 18px;
-}
+/* Precio */
 
 .product-card .price {
-  color: var(--gold);
-  font-size: 18px;
-  font-weight: 700;
+  margin: 12px 17px 4px;
+  color: #a77a29;
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  font-weight: 600;
 }
 
-/* PIE DE PÁGINA */
+/* Botón agregar al carrito */
+
+.product-card button {
+  margin: auto 17px 18px;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #c49a45, #ad8135);
+  border: 1px solid #c49a45;
+  border-radius: 5px;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  transition: all 0.25s ease;
+}
+
+.product-card button:hover {
+  background: var(--brown);
+  border-color: var(--brown);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+/* ==========================================
+   PIE DE PÁGINA
+   ========================================== */
 
 footer {
   padding: 35px 20px;
@@ -342,7 +415,9 @@ footer span {
   font-size: 12px;
 }
 
-/* CORRECCIÓN GENERAL DE TEXTO */
+/* ==========================================
+   CORRECCIÓN GENERAL DE TEXTO
+   ========================================== */
 
 body,
 h1,
@@ -364,7 +439,9 @@ a:focus-visible {
   outline-offset: 3px;
 }
 
-/* DISEÑO PARA CELULARES */
+/* ==========================================
+   DISEÑO PARA CELULARES
+   ========================================== */
 
 @media (max-width: 600px) {
   .site-header {
@@ -409,139 +486,15 @@ a:focus-visible {
     font-size: 29px;
   }
 
+  #category-filters {
+    padding: 14px 10px;
+  }
+
   .product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
   }
 
-  .product-card img {
-    height: 180px;
-  }
-
-  .product-card h3 {
-    font-size: 16px;
-  }
-
-  .product-card button {
-    padding: 9px;
-    font-size: 11px;
-  }
-   
-/* ==========================================
-   JEHOVÁ JIREH - ACABADO BOUTIQUE PREMIUM
-   ========================================== */
-
-/* Tarjetas de productos */
-.product-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  border: 1px solid rgba(182, 154, 117, 0.25);
-  border-radius: 12px;
-  background: #fffdfb;
-  box-shadow: 0 5px 18px rgba(75, 48, 38, 0.045);
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease,
-    border-color 0.3s ease;
-}
-
-.product-card:hover {
-  transform: translateY(-6px);
-  border-color: rgba(196, 154, 69, 0.55);
-  box-shadow: 0 14px 30px rgba(75, 48, 38, 0.12);
-}
-
-/* Fotografías */
-.product-card img {
-  height: 290px;
-  object-fit: cover;
-  background: #f7eee7;
-  transition: transform 0.5s ease;
-}
-
-.product-card:hover img {
-  transform: scale(1.035);
-}
-
-/* Contenido */
-.product-card h3 {
-  margin: 18px 17px 6px;
-  font-size: 20px;
-  line-height: 1.35;
-}
-
-.product-card p {
-  margin: 7px 17px;
-  line-height: 1.6;
-}
-
-/* Precio */
-.product-card .price {
-  margin: 12px 17px 4px;
-  color: #a77a29;
-  font-family: 'Playfair Display', serif;
-  font-size: 23px;
-  font-weight: 600;
-}
-
-/* Botones de compra */
-.product-card button {
-  margin: auto 17px 18px;
-  padding: 12px 16px;
-  background: linear-gradient(135deg, #c49a45, #ad8135);
-  border: 1px solid #c49a45;
-  border-radius: 5px;
-  color: #ffffff;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.8px;
-  transition: all 0.25s ease;
-}
-
-.product-card button:hover {
-  background: #4b3026;
-  border-color: #4b3026;
-  transform: translateY(-2px);
-}
-
-/* Filtros de categorías */
-#category-filters {
-  border-radius: 10px;
-  padding: 17px;
-  box-shadow: 0 4px 15px rgba(75, 48, 38, 0.035);
-}
-
-#category-filters button {
-  padding: 9px 18px;
-  border-radius: 30px;
-  transition: all 0.25s ease;
-}
-
-#category-filters button.active,
-#category-filters button:hover {
-  background: #4b3026;
-  border-color: #4b3026;
-  color: #ffffff;
-}
-
-/* Encabezados */
-.section-heading h2 {
-  letter-spacing: -0.5px;
-}
-
-.section-heading {
-  margin-bottom: 35px;
-}
-
-/* Carrito */
-#shopping-cart {
-  border-radius: 10px;
-  box-shadow: 0 5px 18px rgba(75, 48, 38, 0.045);
-}
-
-/* Ajustes para celular */
-@media (max-width: 600px) {
   .product-card {
     border-radius: 9px;
   }
@@ -572,11 +525,15 @@ a:focus-visible {
   }
 }
 
-/* Accesibilidad: movimiento reducido */
+/* ==========================================
+   ACCESIBILIDAD
+   ========================================== */
+
 @media (prefers-reduced-motion: reduce) {
   .product-card,
   .product-card img,
-  .product-card button {
+  .product-card button,
+  .gold-button {
     transition: none;
   }
 
@@ -584,5 +541,4 @@ a:focus-visible {
   .product-card:hover img {
     transform: none;
   }
-
 }
