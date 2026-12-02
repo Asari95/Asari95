@@ -41,7 +41,9 @@
     statusEl.classList.add("error");
   }
 
+  // ==========================================
   // CARRITO
+  // ==========================================
 
   const cartEl = document.createElement("section");
   cartEl.id = "shopping-cart";
@@ -56,7 +58,7 @@
     </div>
 
     <button id="checkout-whatsapp"
-      class="add-cart-button"
+      class="checkout-button"
       type="button">
       Finalizar pedido por WhatsApp
     </button>
@@ -64,7 +66,9 @@
 
   productsEl.insertAdjacentElement("beforebegin", cartEl);
 
+  // ==========================================
   // FILTROS DE CATEGORÍAS
+  // ==========================================
 
   const categoryFilterEl = document.createElement("div");
   categoryFilterEl.id = "category-filters";
@@ -76,23 +80,35 @@
 
   productsEl.insertAdjacentElement("beforebegin", categoryFilterEl);
 
-  // ESTILOS
+  // ==========================================
+  // ESTILOS DEL CARRITO Y FILTROS
+  // ==========================================
 
   const style = document.createElement("style");
 
   style.textContent = `
+    /* CARRITO */
+
     #shopping-cart {
       margin: 24px 0;
       padding: 22px;
-      border: 1px solid #dfcba8;
-      border-radius: 12px;
-      background: #fffaf6;
-      color: #4b3026;
+      border: 1px solid #e9dfd2;
+      border-radius: 3px;
+      background: #fffdf9;
+      color: #38271f;
     }
 
     #shopping-cart h2 {
       margin-top: 0;
+      color: #38271f;
       font-family: "Playfair Display", serif;
+    }
+
+    #shopping-cart p,
+    #shopping-cart strong,
+    #shopping-cart span {
+      color: #38271f;
+      opacity: 1;
     }
 
     .cart-item {
@@ -111,18 +127,18 @@
       gap: 8px;
     }
 
-    .cart-controls button,
-    .add-cart-button {
+    .cart-controls button {
       border: 0;
-      border-radius: 7px;
-      padding: 10px 13px;
+      border-radius: 3px;
+      padding: 9px 13px;
       cursor: pointer;
-      background: #4b3026;
-      color: white;
+      background: #38271f;
+      color: #fffdf9;
     }
 
     .cart-controls .remove-cart {
       background: #a33b32;
+      color: white;
     }
 
     .cart-total {
@@ -131,28 +147,53 @@
       margin-top: 16px;
     }
 
-    .add-cart-button {
-      width: 100%;
-      margin-top: 12px;
+    .empty-cart {
+      color: #756052 !important;
+      padding: 10px 0;
     }
 
-    .add-cart-button:disabled {
+    /* BOTÓN FINALIZAR PEDIDO */
+
+    .checkout-button {
+      display: block;
+      width: 100%;
+      max-width: 320px;
+      margin: 18px 0 0;
+      padding: 13px 18px;
+      border: 1px solid #38271f;
+      border-radius: 3px;
+      background: #38271f;
+      color: #fffdf9 !important;
+      font-family: "DM Sans", sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .5px;
+      cursor: pointer;
+    }
+
+    .checkout-button:hover {
+      background: #b89555;
+      border-color: #b89555;
+    }
+
+    .checkout-button:disabled {
       background: #aaa;
       cursor: not-allowed;
     }
 
-    .empty-cart {
-      color: #927d70;
-      padding: 10px 0;
-    }
+    /* FILTROS */
 
     #category-filters {
       margin: 30px 0;
+      padding: 22px;
       text-align: center;
+      background: #fffdf9;
+      border: 1px solid #e9dfd2;
+      border-radius: 3px;
     }
 
     .filter-title {
-      color: #927d70;
+      color: #756052 !important;
       font-size: 10px;
       font-weight: 700;
       letter-spacing: 2px;
@@ -171,9 +212,9 @@
       margin: 0;
       padding: 11px 19px;
       border: 1px solid #d9c5b7;
-      border-radius: 30px;
-      background: #fffaf6;
-      color: #4b3026;
+      border-radius: 3px;
+      background: #fffdf9;
+      color: #38271f !important;
       font-size: 12px;
       letter-spacing: .4px;
       cursor: pointer;
@@ -182,9 +223,77 @@
 
     .category-filter-button:hover,
     .category-filter-button.active {
-      background: #4b3026;
-      border-color: #4b3026;
-      color: white;
+      background: #38271f;
+      border-color: #38271f;
+      color: #fffdf9 !important;
+    }
+
+    /* TEXTOS DE PRODUCTOS */
+
+    .product-card .category {
+      display: block;
+      color: #a47d3e !important;
+      opacity: 1;
+    }
+
+    .product-card h3 {
+      color: #38271f !important;
+      opacity: 1;
+    }
+
+    .product-card p {
+      color: #756052 !important;
+      opacity: 1;
+    }
+
+    .product-card .product-bottom strong {
+      color: #a47d3e !important;
+      opacity: 1;
+    }
+
+    .product-card .in-stock {
+      color: #687b53 !important;
+      opacity: 1;
+    }
+
+    .product-card .out-stock {
+      color: #a33b32 !important;
+      opacity: 1;
+    }
+
+    /* BOTÓN AGREGAR AL CARRITO */
+
+    .product-add-button {
+      display: block;
+      width: calc(100% - 38px);
+      max-width: 190px;
+      margin: 15px 19px 20px;
+      padding: 11px 12px;
+      border: 1px solid #38271f;
+      border-radius: 3px;
+      background: #38271f;
+      color: #fffdf9 !important;
+      font-family: "DM Sans", sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      opacity: 1;
+      transition: .2s;
+    }
+
+    .product-add-button:hover {
+      background: #b89555;
+      border-color: #b89555;
+      color: #fff !important;
+    }
+
+    .product-add-button:disabled {
+      background: #aaa;
+      border-color: #aaa;
+      color: white !important;
+      cursor: not-allowed;
     }
 
     button {
@@ -194,8 +303,10 @@
 
     button:disabled {
       cursor: not-allowed;
-      opacity: .55;
+      opacity: .65;
     }
+
+    /* CELULARES */
 
     @media(max-width: 600px) {
       #shopping-cart {
@@ -206,6 +317,19 @@
         padding: 9px 13px;
         font-size: 11px;
       }
+
+      .product-add-button {
+        width: calc(100% - 22px);
+        max-width: none;
+        margin: 12px 11px 13px;
+        padding: 10px 5px;
+        font-size: 9px;
+        letter-spacing: .2px;
+      }
+
+      .checkout-button {
+        max-width: 100%;
+      }
     }
   `;
 
@@ -215,7 +339,9 @@
     localStorage.setItem(CART_KEY, JSON.stringify(cart));
   }
 
+  // ==========================================
   // MOSTRAR CARRITO
+  // ==========================================
 
   function renderCart() {
     const itemsEl = document.getElementById("cart-items");
@@ -279,7 +405,9 @@
     saveCart();
   }
 
+  // ==========================================
   // AGREGAR PRODUCTO
+  // ==========================================
 
   function addToCart(id) {
     const product = products.find(p => p.id === id);
@@ -305,7 +433,9 @@
     renderCart();
   }
 
-  // CONSTRUIR CATEGORÍAS AUTOMÁTICAMENTE
+  // ==========================================
+  // CONSTRUIR CATEGORÍAS
+  // ==========================================
 
   function renderCategories() {
     const buttonsEl = document.getElementById("category-buttons");
@@ -348,7 +478,9 @@
     `).join("");
   }
 
+  // ==========================================
   // MOSTRAR PRODUCTOS
+  // ==========================================
 
   function renderProducts() {
     const filteredProducts = selectedCategory === "todas"
@@ -360,7 +492,7 @@
 
     if (!filteredProducts.length) {
       productsEl.innerHTML = `
-        <p style="grid-column:1/-1;text-align:center;color:#927d70;padding:30px;">
+        <p style="grid-column:1/-1;text-align:center;color:#756052;padding:30px;">
           No hay productos en esta categoría.
         </p>
       `;
@@ -404,7 +536,7 @@
             </div>
 
             <button
-              class="add-cart-button"
+              class="product-add-button"
               data-add="${escapeHtml(product.id)}"
               ${stock <= 0 ? "disabled" : ""}>
               ${stock > 0 ? "Agregar al carrito 🛒" : "Agotado"}
@@ -415,7 +547,9 @@
     }).join("");
   }
 
-  // FILTRAR AL SELECCIONAR CATEGORÍA
+  // ==========================================
+  // FILTRAR CATEGORÍAS
+  // ==========================================
 
   categoryFilterEl.addEventListener("click", event => {
     const button = event.target.closest("[data-category]");
@@ -428,7 +562,9 @@
     renderProducts();
   });
 
+  // ==========================================
   // FINALIZAR PEDIDO
+  // ==========================================
 
   document.getElementById("checkout-whatsapp")
     .addEventListener("click", async () => {
@@ -602,7 +738,7 @@ TOTAL: ${money(total)}
 
       } catch (error) {
         console.error("Error inesperado:", error);
-        alert("Ocurrió un problema al procesar tu pedido.");
+        alert("Ocurrió un problema al procesar el pedido.");
 
       } finally {
         checkoutButton.disabled = false;
@@ -611,7 +747,9 @@ TOTAL: ${money(total)}
       }
     });
 
+  // ==========================================
   // BOTONES PARA AGREGAR AL CARRITO
+  // ==========================================
 
   productsEl.addEventListener("click", event => {
     const button = event.target.closest("[data-add]");
@@ -621,7 +759,9 @@ TOTAL: ${money(total)}
     }
   });
 
+  // ==========================================
   // MODIFICAR O ELIMINAR PRODUCTOS
+  // ==========================================
 
   cartEl.addEventListener("click", event => {
     const button = event.target.closest("[data-action]");
@@ -657,7 +797,9 @@ TOTAL: ${money(total)}
     renderCart();
   });
 
+  // ==========================================
   // CARGAR PRODUCTOS DESDE SUPABASE
+  // ==========================================
 
   async function loadProducts() {
     if (
@@ -713,9 +855,10 @@ TOTAL: ${money(total)}
     renderCart();
   }
 
+  // ==========================================
   // INICIAR TIENDA
+  // ==========================================
 
   loadProducts();
 
 })();
-
